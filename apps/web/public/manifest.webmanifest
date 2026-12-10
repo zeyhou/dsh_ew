@@ -1,6 +1,6 @@
 {
-  "name": "DeepSeek Harness",
-  "short_name": "DSH",
+  "name": "具身波形",
+  "short_name": "具身波形",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

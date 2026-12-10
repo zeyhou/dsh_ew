@@ -1,0 +1,4 @@
+# Preserve pinned source bytes, including upstream CRLF and two terminal blank lines.
+gr_autopilot/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+gr_autopilot/ofdm/gnuradio_backend.py whitespace=-blank-at-eof,space-before-tab,cr-at-eol
+gr_autopilot/ofdm/phy.py whitespace=-blank-at-eof,space-before-tab,cr-at-eol

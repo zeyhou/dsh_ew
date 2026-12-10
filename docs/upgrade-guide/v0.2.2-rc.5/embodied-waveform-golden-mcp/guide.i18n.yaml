@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.5/embodied-waveform-golden-mcp/guide.md
+/:
+  en: b671d15a08bdd18d
+  zh: 143b49e7a7768250
+/switch-to-the-fpga-online-upgrade-skill:
+  en: 7ff481d15f8fbccd
+  zh: dec69bc0a6ddcb8d
+/switch-to-the-fpga-online-upgrade-skill/change:
+  en: b6a1840e25ecd1eb
+  zh: e7db26cc60a1ca1a
+/switch-to-the-fpga-online-upgrade-skill/migration:
+  en: 7d1ded554312d51b
+  zh: ff664d74001c5aba

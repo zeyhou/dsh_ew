@@ -54,10 +54,10 @@ describe('DocumentTitle', () => {
   it('uses the localized product title supplied by the frame', () => {
     const { sessionId, sessions, props } = titleSources()
     sessions.update((state) => { state.byId[sessionId]!.title = 'First title' })
-    const mounted = render(<DocumentTitle {...props} productTitle="DSH Local Build" />)
-    expect(document.title).toBe('First title — DSH Local Build')
+    const mounted = render(<DocumentTitle {...props} productTitle="Embodied Waveform" />)
+    expect(document.title).toBe('First title — Embodied Waveform')
     mounted.unmount()
-    expect(document.title).toBe('DSH Local Build')
+    expect(document.title).toBe('Embodied Waveform')
   })
 
   it('keeps the product title across global panels and restores the latest Session title on return', () => {

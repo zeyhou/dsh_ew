@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write extensions/embodied-waveform/ofdm/README.md
+/local-waveform-simulation:
+  en: 57e5738603930fe3
+  zh: f727fc25302b351e
+/local-waveform-simulation/runtime-source:
+  en: 0d14e2e8bbc61aaa
+  zh: dec4413602000e0b
+/local-waveform-simulation/state-and-failure-handling:
+  en: ebd7eb173bd251cd
+  zh: 88fe2fb0f0adb4c8
+/local-waveform-simulation/transmit-i-q-export:
+  en: 235f5b57c90b77c1
+  zh: 817010d9f9e74464
+/local-waveform-simulation/single-carrier-runtime:
+  en: ed01e6f4861c886c
+  zh: 1e0ac0bcd3d28a4a

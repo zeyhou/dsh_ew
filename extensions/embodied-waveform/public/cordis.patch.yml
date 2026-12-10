@@ -1,0 +1,13 @@
+- insert:
+    - id: embodied-waveform-public-ui
+      name: '@local/embodied-waveform-public'
+- id: ui-brand-official
+  disabled: true
+- id: preset-standard
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-cordis
+  disabled: true

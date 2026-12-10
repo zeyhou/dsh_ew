@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Embodied waveform",
+    "description": "Analyze waveform CSV files in your workspace and deliver Markdown reports, SVG plots and JSON results."
+  }
+}

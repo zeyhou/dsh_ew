@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "具身波形",
+    "description": "读取工作区内的波形 CSV，计算时域指标与频谱，交付 Markdown、SVG 和 JSON。"
+  }
+}

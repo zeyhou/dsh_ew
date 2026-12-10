@@ -1,0 +1,30 @@
+{
+  "name": "@local/embodied-waveform",
+  "version": "0.6.10",
+  "private": true,
+  "type": "module",
+  "description": "Inspect, analyze and compare local waveform recordings",
+  "exports": {
+    ".": "./index.js",
+    "./ofdm": "./ofdm/index.js",
+    "./single-carrier": "./single-carrier/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "input.js", "analysis.js", "report.js", "visualization.js", "cordis.patch.yml", "locale", "icon.svg", "skills", "samples", "ofdm", "single-carrier"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "dependencies": {
+    "@nanmicoder/dsh-agent-teams": "0.1.32",
+    "dsh-knowledge": "0.5.4",
+    "dsh-plugin-tool-management": "0.22.8",
+    "dsh-prompt-history": "1.13.4"
+  },
+  "optionalDependencies": {
+    "dsh-computer-use-win": "0.6.7"
+  },
+  "scripts": {
+    "test": "node --test tests/analysis.test.js"
+  }
+}

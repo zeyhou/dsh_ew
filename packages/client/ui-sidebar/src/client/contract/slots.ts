@@ -93,9 +93,11 @@ export interface SidebarBrandMarkOwnerProps {
   size: number
 }
 
-/** Empty owner share for the sidebar brand-name occupant. */
+/** Localized product name available to the sidebar brand-name occupant. */
 export interface SidebarBrandNameOwnerProps {
-  /** Marker field: the occupant owns its own content and width. */
+  /** Default brand copy in the current locale. */
+  label?: string
+  /** The occupant owns its content and width. */
   children?: never
 }
 

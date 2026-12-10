@@ -159,7 +159,6 @@ it('retains a retired revision for an in-flight cold read', async () => {
 
 it.each([['throws', 'refused'], ['global-service', 'require isolate realms']])('contains a %s plugin activation failure', async (name, reason) => {
   const ctx = await setup()
-  const { plugin } = await import('./harness.ts')
   await declare(ctx, { id: 'invalid', plugins: [{ name: plugin(name), config: { message: 'refused', service: 'fixtureService' } }] })
   expect((await ctx.agentPresets.resolve('invalid')).broken).toContain(reason)
   expect(ctx.get('fixtureService')).toBeUndefined()
@@ -168,7 +167,6 @@ it.each([['throws', 'refused'], ['global-service', 'require isolate realms']])('
 
 it('keeps a row waiting for an absent service mounted, reports it, and refuses bindings', async () => {
   const ctx = await setup()
-  const { plugin } = await import('./harness.ts')
   await declare(ctx, { id: 'invalid', plugins: [{ name: plugin('needs-missing') }] })
   expect((await ctx.agentPresets.resolve('invalid')).broken).toContain('waiting for serviceThatDoesNotExist')
   expect(ctx.agentPresets.inspectCompositions()).toHaveLength(1)
@@ -178,7 +176,6 @@ it('keeps a row waiting for an absent service mounted, reports it, and refuses b
 
 it('waits for a Host provider still activating instead of recording the preset as broken', async () => {
   const ctx = await setup()
-  const { plugin } = await import('./harness.ts')
   let release!: () => void
   const paused = new Promise<void>((resolve) => { release = resolve })
   let entered!: () => void
@@ -209,7 +206,6 @@ it('waits for a Host provider still activating instead of recording the preset a
 
 it('allows an isolated service and resolves it through the Agent composition', async () => {
   const ctx = await setup()
-  const { plugin } = await import('./harness.ts')
   await declare(ctx, { id: 'standard', plugins: [{ name: 'cordis:group', group: true,
     isolate: { fixtureService: true }, config: [{ name: plugin('global-service'), config: { service: 'fixtureService', label: 'scoped' } }] }] })
   const scope = createScope(ctx, {})

@@ -1,0 +1,86 @@
+:root {
+  font-family: 'Segoe UI Variable', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+  color-scheme: light;
+  --surface: #ffffff;
+  --line: #d7e1e4;
+  --ink: #182c33;
+  --quiet: #47616a;
+  --hover: #edf3f4;
+  --action: #22636b;
+  --action-hover: #174d54;
+  --action-ink: #ffffff;
+  --focus: #22636b;
+  --scrim: rgb(17 30 35 / 38%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #20282c;
+  --line: #405057;
+  --ink: #edf3f4;
+  --quiet: #b5c5ca;
+  --hover: #323f45;
+  --action: #cff0ee;
+  --action-hover: #a9dfdb;
+  --action-ink: #173035;
+  --focus: #82cbc6;
+  --scrim: rgb(0 0 0 / 52%);
+}
+
+body { margin: 0; }
+
+dialog {
+  box-sizing: border-box;
+  inline-size: min(424px, calc(100% - 32px));
+  max-block-size: calc(100% - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 20%);
+}
+
+dialog::backdrop { background: var(--scrim); }
+
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+p { margin: 16px 0 0; color: var(--quiet); font-size: 15px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 14px 0 0; font-size: 13px; line-height: 1.45; }
+dl[hidden] { display: none; }
+dt { color: var(--quiet); }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+footer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+button { font: inherit; cursor: pointer; }
+
+.close {
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 22px;
+  line-height: 1;
+}
+
+footer button {
+  flex: 1 1 120px;
+  min-block-size: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.close:hover, footer button:hover { background: var(--hover); }
+footer .primary { border-color: transparent; background: var(--action); color: var(--action-ink); }
+footer .primary:hover { background: var(--action-hover); }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

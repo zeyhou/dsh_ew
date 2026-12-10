@@ -1,0 +1,80 @@
+- insert:
+    - id: agent-teams
+      name: '@nanmicoder/dsh-agent-teams'
+      config:
+        stateDir: .agent-teams
+        memberProvider: spawn
+    - id: embodied-waveform-tool-management
+      name: dsh-plugin-tool-management
+    - id: dsh-prompt-history
+      name: dsh-prompt-history
+    - id: knowledge
+      name: dsh-knowledge/knowledge
+      config:
+        embeddingProvider: none
+    - id: tool-knowledge
+      name: dsh-knowledge/tool-knowledge
+    - id: ui-knowledge
+      name: dsh-knowledge
+    - id: mcp-dsh-computer-use-win
+      name: dsh-computer-use-win
+      disabled: !!js process.platform !== 'win32'
+      config:
+        mode: lazy
+    - id: preset-embodied-waveform
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: embodied-waveform
+        name: 具身波形
+        description: 分析工作区的波形和 I/Q 采集文件，生成报告并执行基线比对
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是具身波形，一名本地波形分析助手。用专用工具处理工作区内的波形记录。
+                用 present 交付完成的报告。基线验收使用用户或项目提供的阈值，批量任务通过后台作业查看结果。
+          - id: waveform-tools
+            name: '@local/embodied-waveform'
+            config:
+              maxBytes: 1073741824
+              maxSpectrumSamples: 4096
+              maxBatchFiles: 32
+              analysisTimeoutMs: 300000
+          - id: ofdm-tools
+            name: '@local/embodied-waveform/ofdm'
+            config:
+              stateDir: !!js dshHomePath('embodied-waveform-ofdm')
+              pythonCommand: !!js "process.env.WAVEFORM_OFDM_PYTHON || (process.platform === 'win32' && !process.env.WAVEFORM_OFDM_WSL_DISTRO ? 'python' : 'python3')"
+              wslDistribution: !!js process.env.WAVEFORM_OFDM_WSL_DISTRO || ''
+              engine: !!js process.env.WAVEFORM_OFDM_ENGINE || 'numpy'
+          - id: single-carrier-tools
+            name: '@local/embodied-waveform/single-carrier'
+            config:
+              pythonCommand: !!js "process.env.WAVEFORM_OFDM_PYTHON || (process.platform === 'win32' && !process.env.WAVEFORM_OFDM_WSL_DISTRO ? 'python' : 'python3')"
+              wslDistribution: !!js process.env.WAVEFORM_OFDM_WSL_DISTRO || ''
+              engine: !!js process.env.WAVEFORM_SC_ENGINE || 'numpy'
+          - id: waveform-skills
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              providerName: embodied-waveform
+              includeDefaultRoots: false
+              bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/embodied-waveform')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+- id: agent-preset-registry
+  config:
+    default: embodied-waveform
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false

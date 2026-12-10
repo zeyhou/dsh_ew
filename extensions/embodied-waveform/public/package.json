@@ -1,0 +1,29 @@
+{
+  "name": "@local/embodied-waveform-public",
+  "version": "0.8.14",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@local/embodied-waveform": "0.6.10"
+  },
+  "dsh": {
+    "bundle": { "patch": ["./extensions.patch.yml", "./cordis.patch.yml"] },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "files": [
+    "client.js", "cordis.patch.yml", "extensions.patch.yml", "icon.svg", "index.js"
+  ]
+}

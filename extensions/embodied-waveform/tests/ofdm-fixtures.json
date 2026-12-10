@@ -1,0 +1,18 @@
+{
+  "space": {
+    "modulation": ["bpsk", "qpsk"],
+    "code_rate": ["1/2"],
+    "tx_power_db": [-6, -3, 0],
+    "pilot_pattern": ["symbol_2_11"],
+    "cp_samples": [16]
+  },
+  "screenBits": 120,
+  "confirmationBits": 360,
+  "repeats": 3,
+  "pageSize": 2,
+  "experiments": [
+    { "goal": "Maximize spectral efficiency with BER < 5%.", "objective": { "kind": "max_efficiency", "ber_limit": 0.05 } },
+    { "goal": "Minimize BER at relative TX power <= 0 dB.", "objective": { "kind": "min_ber", "power_cap_db": 0 } },
+    { "goal": "Minimize transmit power with BER < 5%.", "objective": { "kind": "min_power", "ber_limit": 0.05 } }
+  ]
+}

@@ -278,27 +278,26 @@ describe('product icon set', () => {
 })
 
 describe('FishLogo', () => {
-  it('renders the fish path in currentColor at the native ratio', () => {
+  it('renders the waveform path in the existing mark footprint', () => {
     const { container } = render(<primitives.FishLogo />)
     const svg = container.querySelector('svg')!
     expect(svg.getAttribute('width')).toBe('24')
     expect(Number(svg.getAttribute('height'))).toBeCloseTo(17.66, 1)
-    expect(svg.getAttribute('viewBox')).toBe('0 0 23.16 17.04')
-    expect(container.querySelectorAll('path')).toHaveLength(1)
-    expect(container.innerHTML).toContain('currentColor')
+    expect(svg.getAttribute('viewBox')).toBe('0 0 36 36')
+    expect(container.querySelectorAll('path')).toHaveLength(2)
+    expect(container.querySelectorAll('path')[1]?.getAttribute('d')).toBe(primitives.FISH_LOGO_PATH)
     expect(container.innerHTML).not.toContain('M0 0L23.16')
   })
 })
 
 describe('BrandWordmark', () => {
-  it('can render the name artwork with or without its leading mark', () => {
-    const view = render(<primitives.BrandWordmark />)
-    const svg = view.container.querySelector('svg')!
-    expect(svg.getAttribute('width')).toBe('182')
-    expect(svg.getAttribute('viewBox')).toBe('0 0 182 24')
+  it('can render the localized name with or without its leading mark', () => {
+    const view = render(<primitives.BrandWordmark label="具身波形" />)
+    expect(view.container.textContent).toBe('具身波形')
+    expect(view.container.querySelector('svg')).not.toBeNull()
 
-    view.rerender(<primitives.BrandWordmark includeMark={false} />)
-    expect(svg.getAttribute('width')).toBe('156')
-    expect(svg.getAttribute('viewBox')).toBe('26 0 156 24')
+    view.rerender(<primitives.BrandWordmark label="Embodied Waveform" includeMark={false} />)
+    expect(view.container.textContent).toBe('Embodied Waveform')
+    expect(view.container.querySelector('svg')).toBeNull()
   })
 })

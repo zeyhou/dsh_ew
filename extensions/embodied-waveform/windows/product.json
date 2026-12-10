@@ -1,0 +1,7 @@
+{
+  "appId": "com.embodiedwaveform.agent",
+  "name": "具身波形",
+  "profile": "embodied-waveform-public",
+  "port": 56377,
+  "platform": "win-x64"
+}

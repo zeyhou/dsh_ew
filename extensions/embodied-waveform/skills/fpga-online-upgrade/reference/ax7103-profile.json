@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": "ax7103-online-upgrade",
+  "comment": "实例 profile：把所有板卡/Flash/网络事实集中在这里，脚本不硬编码。src 相对于项目根。",
+  "src": "ax7103",
+  "build": {
+    "outdir": "temp/build/upgrade",
+    "jobs": 8,
+    "cfgmem_size_mb": 4,
+    "interface": "SPIx1",
+    "golden_slot": 0
+  },
+  "flash": {
+    "cfgmem_part": "mx25l51245g-spi-x1_x2_x4",
+    "device_size_mb": 64,
+    "slot_size_mb": 8,
+    "slot_count": 8,
+    "status_record_base": "0x07F0000",
+    "status_record_banks": ["0x07F0000", "0x07F1000"],
+    "spi_width": 1,
+    "addr32": true,
+    "expect": {
+      "BITSTREAM.CONFIG.SPI_BUSWIDTH": "1",
+      "BITSTREAM.CONFIG.SPI_32BIT_ADDR": "YES",
+      "BITSTREAM.CONFIG.CONFIGRATE": "22",
+      "BITSTREAM.CONFIG.PERSIST": "NO",
+      "BITSTREAM.CONFIG.CONFIGFALLBACK": "ENABLE",
+      "CFGBVS": "VCCO",
+      "CONFIG_VOLTAGE": "3.3"
+    }
+  },
+  "eth": {
+    "ip": "192.168.0.100",
+    "port": 54321,
+    "host_subnet": "192.168.0.0/24",
+    "cli": "ax7103/upgrade-cli.exe"
+  },
+  "upgrade": {
+    "slot_min": 1,
+    "slot_max": 7,
+    "protected_slots": [0],
+    "iprog_quiet_seconds": 2,
+    "end_crc": "crc32"
+  }
+}

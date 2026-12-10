@@ -28,8 +28,7 @@
 Usage: dsh [--profile] <name> [options] [app-args...]
        dsh plugin --profile <name> <pnpm-args...>
 
-dsh: boot a DeepSeek Harness profile — an ordered stack of plugin-bundle patch
-layers under your own overrides.
+dsh: launch an application profile configured by bundles and local overrides.
 
 Arguments:
   args                           arguments for the booted profile's app (see:

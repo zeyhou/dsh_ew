@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>具身波形</title>
+  <style>
+    :root { font-family: "Segoe UI Variable", "Microsoft YaHei UI", "Segoe UI", sans-serif; color-scheme: light dark; }
+    body { background: #f4f7f8; color: #1b3039; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(titlebar-area-height, 40px); -webkit-app-region: drag; }
+    main { margin: 28px; max-width: 460px; text-align: center; }
+    img { width: 58px; height: 58px; }
+    h1 { font-size: 28px; font-weight: 600; margin: 16px 0 12px; }
+    p { color: #526970; font-size: 14px; line-height: 1.65; }
+    progress { width: 120px; height: 6px; margin-top: 12px; accent-color: #33838c; }
+    pre { text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 185px; overflow: auto; font-size: 12px; line-height: 1.55; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #13242b; color: #e7f4f4; }
+      p { color: #adc1c4; }
+      progress { accent-color: #70c0c5; }
+    }
+  </style>
+  <script src="loading.js" defer></script>
+</head>
+<body>
+  <main>
+    <img src="app.ico" alt="">
+    <h1>具身波形</h1>
+    <p role="status" id="status">正在启动本地工作台，首次打开可能需要一点时间</p>
+    <progress aria-label="启动进度"></progress>
+    <pre id="details" hidden></pre>
+  </main>
+</body>
+</html>

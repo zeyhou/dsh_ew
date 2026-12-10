@@ -706,10 +706,6 @@
   white-space: pre-wrap;
 }
 
-.partsHead .subLabel {
-  margin: 0;
-}
-
 .partsFilter {
   width: 200px;
 }
@@ -1590,12 +1586,6 @@ label.registryOption {
   font-size: 12px;
 }
 
-/* The way into a package's page. */
-.cardArrow {
-  flex: none;
-  color: var(--dsw-alias-label-tertiary);
-}
-
 /* Rows sit on the page ground, one hairline apart, so they read on a white page too. */
 .rows {
   display: flex;
@@ -1711,14 +1701,6 @@ label.registryOption {
 
 .row[data-state='failed'] .rowState {
   color: var(--dsw-alias-state-error-primary);
-}
-
-.rowFailure {
-  margin: 4px 0 0 56px;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-state-error-primary);
-  overflow-wrap: anywhere;
 }
 
 .toolbar[hidden] {

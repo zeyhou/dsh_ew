@@ -9,6 +9,10 @@ This file lists **direct** dependencies declared by the workspace, the explicitl
 
 The complete npm transitive closure, including the Landlock launcher workspace, is recorded with exact pinned versions in [`pnpm-lock.yaml`](pnpm-lock.yaml) — inspect it with `pnpm licenses list`. The Python SDK closure is recorded separately in [`python/sdk/uv.lock`](python/sdk/uv.lock).
 
+## Embodied Waveform Skill resources
+
+The `readable-verilog-generator` Skill includes an adapted interface reference from Verilog Generator v3.7.0 by Eriemon, under the Apache License 2.0. The reference links point to the pinned upstream revision. The complete license accompanies the file in `skills/readable-verilog-generator/LICENSE.Apache-2.0` inside the Embodied Waveform feature bundle. [Upstream license](https://github.com/Eriemon/verilog-generator/blob/25bbb7c9e88125371968ad1cc938d71d969414bd/LICENSE)
+
 ## Vendored source (`vendor/`)
 
 The Cordis framework and its foundation libraries are source-vendored into this repository rather than consumed from npm, and republished under the `@deepseek-ai` scope. All are MIT-licensed; each directory preserves its upstream `LICENSE` file. Exact upstream commits and local modifications are recorded in [`vendor/README.md`](vendor/README.md).

@@ -1,0 +1,9 @@
+{
+  "name": "embodied-waveform-public-profile",
+  "private": true,
+  "dsh": {
+    "profile": {
+      "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "@local/embodied-waveform-public"]
+    }
+  }
+}
